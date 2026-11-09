@@ -1,0 +1,37 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.0
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: researchpilot
+      POSTGRES_PASSWORD: researchpilot
+      POSTGRES_DB: researchpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  langfuse:
+    image: langfuse/langfuse:latest
+    environment:
+      DATABASE_URL: postgresql://researchpilot:researchpilot@postgres:5432/langfuse
+      NEXTAUTH_SECRET: change-me-in-production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+volumes:
+  qdrant_data:
+  postgres_data:
