@@ -1,36 +1,70 @@
 services:
   qdrant:
-    image: qdrant/qdrant:v1.12.0
+    image: qdrant/qdrant:v1.20.0
+    restart: unless-stopped
     ports:
-      - "6333:6333"
+      - "127.0.0.1:6333:6333"   # REST + Web UI
+      - "127.0.0.1:6334:6334"   # gRPC
     volumes:
       - qdrant_data:/qdrant/storage
-
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    environment:
+      QDRANT__LOG_LEVEL: INFO
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      # The official image has no curl; this only checks that the port is open.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
 
   postgres:
     image: postgres:15-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
     environment:
       POSTGRES_USER: researchpilot
       POSTGRES_PASSWORD: researchpilot
       POSTGRES_DB: researchpilot
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U researchpilot -d researchpilot"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
-  langfuse:
-    image: langfuse/langfuse:latest
-    environment:
-      DATABASE_URL: postgresql://researchpilot:researchpilot@postgres:5432/langfuse
-      NEXTAUTH_SECRET: change-me-in-production
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
-      - "3000:3000"
-    depends_on:
-      - postgres
+      - "127.0.0.1:6379:6379"
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
 volumes:
   qdrant_data:
