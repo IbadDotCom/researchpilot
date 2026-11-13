@@ -39,3 +39,13 @@ Thumbs.db
 # ===== Misc =====
 *.log
 researchpilot-project-spec.md
+
+# ===== Build artefacts =====
+build/
+dist/
+.coverage.*
+coverage.xml
+*.snapshot
+qdrant_storage/
+data/hf_cache/
+
