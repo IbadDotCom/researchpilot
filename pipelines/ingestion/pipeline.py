@@ -149,6 +149,7 @@ class IngestionPipeline:
         arxiv_ids: list[str],
         *,
         skip_done: bool = True,
+        force: bool = False,
     ) -> list[dict[str, Any]]:
         ids = list(dict.fromkeys(self._normalize_id(item) for item in arxiv_ids))
         ids = [item for item in ids if item is not None]
@@ -161,7 +162,7 @@ class IngestionPipeline:
 
         for index, arxiv_id in enumerate(ids, start=1):
             logger.info("[%d/%d] %s", index, total, arxiv_id)
-            results.append(self.ingest_paper(arxiv_id))
+            results.append(self.ingest_paper(arxiv_id, force=force))
 
         done = sum(1 for result in results if result["status"] == "done")
         failed = sum(1 for result in results if result["status"] == "failed")
