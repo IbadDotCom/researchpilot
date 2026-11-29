@@ -4,8 +4,6 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class Citation(BaseModel):
-    """A citation linking a claim to a retrieved chunk."""
-
     chunk_id: str | None = None
     paper_id: str
     section: str = ""
@@ -31,8 +29,6 @@ class Citation(BaseModel):
 
 
 class Claim(BaseModel):
-    """A single claim in an answer, with citation references."""
-
     text: str
     citation_ids: list[str] = Field(default_factory=list)
 
@@ -47,8 +43,6 @@ class Claim(BaseModel):
 
 
 class Answer(BaseModel):
-    """Structured answer with claims, citations, and confidence."""
-
     claims: list[Claim] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)
     confidence: float = 0.0
@@ -75,30 +69,31 @@ class Answer(BaseModel):
 
 
 class RewriteResult(BaseModel):
-    """Standalone query rewritten from conversation history."""
-
     standalone_query: str
 
 
 class VerificationResult(BaseModel):
-    """Groundedness verification result."""
-
     supported: bool
     unsupported_claims: list[str] = Field(default_factory=list)
     repaired_answer: Answer | None = None
 
+    @field_validator("supported", mode="before")
+    @classmethod
+    def _coerce_supported(cls, value: object) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.strip().lower() in ("true", "1", "yes")
+        return bool(value)
+
 
 class CompareRow(BaseModel):
-    """One row in a paper comparison table."""
-
     aspect: str
     paper_a: str
     paper_b: str
 
 
 class CompareTable(BaseModel):
-    """Structured paper comparison."""
-
     aspects: list[str] = Field(default_factory=list)
     rows: list[CompareRow] = Field(default_factory=list)
 
