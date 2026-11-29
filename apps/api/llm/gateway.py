@@ -217,6 +217,41 @@ class LLMGateway:
         content = response.choices[0].message.content
         return content or ""
 
+    async def acomplete_stream(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        model_role: str = "synth",
+        temperature: float = 0.2,
+        max_tokens: int = 1024,
+        timeout: float | None = None,
+    ):
+        """Stream tokens from the LLM."""
+        model = self._model_for_role(model_role)
+        timeout = timeout or self.timeout
+        try:
+            response = await litellm.acompletion(
+                model=model,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                timeout=timeout,
+                stream=True,
+                fallbacks=self.fallbacks,
+                num_retries=0,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.error("LLM stream failed (%s): %s", model, exc)
+            raise
+
+        async for chunk in response:
+            try:
+                delta = chunk.choices[0].delta.content
+            except (AttributeError, IndexError, KeyError, TypeError):
+                delta = None
+            if delta:
+                yield delta
+
     async def acomplete_json(
         self,
         messages: list[dict[str, Any]],
