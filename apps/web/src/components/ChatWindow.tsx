@@ -1,14 +1,24 @@
 import { useState, useRef, useEffect } from 'react'
-import type { Message } from '../types'
+import type { Message, Citation } from '../types'
 import MessageBubble from './MessageBubble'
 
 interface Props {
   messages: Message[]
   isLoading: boolean
+  citations: Citation[]
+  selectedIndex: number | null
+  onSelect: (index: number) => void
   onSend: (q: string) => void
 }
 
-export default function ChatWindow({ messages, isLoading, onSend }: Props) {
+export default function ChatWindow({
+  messages,
+  isLoading,
+  citations,
+  selectedIndex,
+  onSelect,
+  onSend,
+}: Props) {
   const [input, setInput] = useState('')
   const bottomRef = useRef<HTMLDivElement>(null)
 
