@@ -5,7 +5,7 @@ import CitationPanel from './components/CitationPanel'
 import EvalDashboard from './components/EvalDashboard'
 
 export default function App() {
-  const { messages, isLoading, citations, send } = useStream()
+  const { messages, isLoading, citations, cacheHit, similarity, send } = useStream()
   const [view, setView] = useState<'chat' | 'eval'>('chat')
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
 
