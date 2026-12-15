@@ -19,6 +19,7 @@ from apps.api.retrieval.pipeline import retrieve
 from apps.api.schemas import Answer, Citation, Claim
 from apps.api.verification.verifier import verify_answer
 from apps.api.guardrails.injection import filter_texts
+from apps.api.agents.graph import graph as agent_graph
 
 router = APIRouter()
 
@@ -51,7 +52,38 @@ async def ask(request: AskRequest) -> StreamingResponse:
 
         yield _sse("status", {"stage": "retrieving"})
 
-        # 2. Retrieve
+    # 2. Retrieve (agent mode or direct)
+    chunks = []
+    answer_text = ""
+    confidence = 0.0
+
+    if request.mode == "research":
+        try:
+            result = await asyncio.to_thread(
+                agent_graph.invoke,
+                {
+                    "question": question,
+                    "mode": "research",
+                    "step_count": 0,
+                    "tokens_used": 0,
+                    "max_steps": 10,
+                    "loop_detected": False,
+                    "trace": [],
+                },
+                {"configurable": {"thread_id": "default"}},
+            )
+            chunks = result.get("retrieved_chunks", [])
+            answer_text = result.get("answer", "")
+            confidence = result.get("confidence", 0.0)
+
+            yield _sse("status", {"stage": "generating", "chunks": len(chunks)})
+            for word in answer_text.split():
+                yield _sse("token", word + " ")
+                await asyncio.sleep(0.01)
+        except Exception as exc:  # noqa: BLE001
+            yield _sse("error", {"error": f"Agent failed: {exc}"})
+            return
+    else:
         try:
             chunks = await asyncio.to_thread(
                 retrieve, question, top_k=request.top_k, filters=request.filters

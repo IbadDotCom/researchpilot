@@ -1,20 +1,11 @@
 {
   "version": "v1",
   "prompts": {
-    "system_answer": {
-      "description": "Grounded answer generation with citation rules"
-    },
-    "rewrite": {
-      "description": "Rewrite follow-up questions into standalone queries"
-    },
-    "verify": {
-      "description": "Groundedness verification and repair"
-    },
-    "compare": {
-      "description": "Structured paper comparison"
-    },
-    "judge": {
-      "description": "LLM-as-judge evaluation scoring"
-    }
+    "system_answer": { "description": "Grounded answer generation with citation rules" },
+    "rewrite": { "description": "Rewrite follow-up questions into standalone queries" },
+    "verify": { "description": "Groundedness verification and repair" },
+    "compare": { "description": "Structured paper comparison" },
+    "judge": { "description": "LLM-as-judge evaluation scoring" },
+    "planner": { "description": "Break complex questions into sub-questions" }
   }
 }
