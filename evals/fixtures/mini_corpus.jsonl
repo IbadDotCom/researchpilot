@@ -1,0 +1,3 @@
+﻿{"question": "What is LoRA and how does it reduce trainable parameters?", "relevant_chunk_ids": ["2305.14314:hash1", "2305.14314:hash2"]}
+{"question": "Compare QLoRA quantization with standard LoRA.", "relevant_chunk_ids": ["2305.14314:hash3"]}
+{"question": "What are the limitations of low-rank adaptation?", "relevant_chunk_ids": ["2305.14314:hash4"]}
