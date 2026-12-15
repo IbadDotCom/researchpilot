@@ -12,6 +12,7 @@ from qdrant_client.models import (
 from apps.api.retrieval.embeddings import embed_query
 from apps.api.retrieval.types import RetrievedChunk
 from pipelines.ingestion.qdrant_store import QdrantStore
+from apps.api.observability.tracing import observe
 
 
 def _build_filter(filters: dict[str, Any] | None) -> Filter | None:
@@ -52,7 +53,7 @@ def _build_filter(filters: dict[str, Any] | None) -> Filter | None:
         return None
     return Filter(must=conditions)
 
-
+@observe(name="dense_search", capture_input=True)
 def dense_search(
     query: str,
     *,

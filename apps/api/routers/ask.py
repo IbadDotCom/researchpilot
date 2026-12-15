@@ -20,6 +20,7 @@ from apps.api.retrieval.pipeline import retrieve_hybrid
 from apps.api.schemas import Answer, Citation, Claim
 from apps.api.verification.verifier import verify_answer
 from apps.api.guardrails.injection import filter_texts
+from apps.api.observability.tracing import observe
 
 router = APIRouter()
 
@@ -108,6 +109,7 @@ async def _stream_answer(
     return answer_text, citations, confidence
 
 
+@observe(name="ask_endpoint", capture_input=True)
 @router.post("/ask")
 async def ask(request: AskRequest) -> StreamingResponse:
     settings = get_settings()

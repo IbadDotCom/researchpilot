@@ -19,7 +19,9 @@ async def lifespan(app: FastAPI):
     settings.ensure_directories()
     await init_db()
     yield
-
+    # Shutdown
+    from apps.api.observability.tracing import shutdown
+    shutdown()
 
 def create_app() -> FastAPI:
     app = FastAPI(

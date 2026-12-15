@@ -15,6 +15,7 @@ from tenacity import (
 )
 
 from apps.api.config import settings
+from apps.api.observability.tracing import observe
 
 logger = logging.getLogger(__name__)
 
@@ -94,7 +95,8 @@ class LLMGateway:
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         return litellm.completion(**kwargs)
-
+    
+    @observe(name="llm_complete", capture_input=True)
     def complete(
         self,
         messages: list[dict[str, Any]],
@@ -194,6 +196,7 @@ class LLMGateway:
             kwargs["response_format"] = {"type": "json_object"}
         return await litellm.acompletion(**kwargs)
 
+    @observe(name="llm_complete", capture_input=True)
     async def acomplete(
         self,
         messages: list[dict[str, Any]],
