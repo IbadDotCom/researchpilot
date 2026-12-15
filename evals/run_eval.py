@@ -32,7 +32,7 @@ def _load_fixture() -> list[dict[str, Any]]:
         return []
 
     items: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
         if not line:
             continue
