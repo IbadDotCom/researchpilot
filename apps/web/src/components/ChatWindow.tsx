@@ -9,6 +9,8 @@ interface Props {
   selectedIndex: number | null
   onSelect: (index: number) => void
   onSend: (q: string) => void
+  cacheHit?: boolean
+  similarity?: number
 }
 
 export default function ChatWindow({
@@ -18,6 +20,8 @@ export default function ChatWindow({
   selectedIndex,
   onSelect,
   onSend,
+  cacheHit,
+  similarity
 }: Props) {
   const [input, setInput] = useState('')
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -36,6 +40,11 @@ export default function ChatWindow({
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        {cacheHit && (
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-1 rounded mb-2">
+            ⚡ Cached answer (similarity: {(similarity ?? 0).toFixed(2)})
+          </div>
+        )}
         {messages.map(m => <MessageBubble key={m.id} message={m} />)}
         <div ref={bottomRef} />
       </div>

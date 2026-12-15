@@ -50,9 +50,9 @@ export default function App() {
               citations={citations}
               selectedIndex={selectedIndex}
               onSelect={setSelectedIndex}
-              onSend={q => {
-                send(q)
-              }}
+              onSend={send}
+              cacheHit={cacheHit}
+              similarity={similarity}
             />
           </div>
         ) : (
