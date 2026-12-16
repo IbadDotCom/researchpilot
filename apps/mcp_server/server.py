@@ -3,7 +3,7 @@ from __future__ import annotations
 import sys
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP  # type: ignore[attr-defined]
 
 from apps.mcp_server.tools import calculator, fetch_arxiv, search_corpus
 

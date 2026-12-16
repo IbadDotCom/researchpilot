@@ -158,5 +158,5 @@ def load_baseline(config_name: str) -> dict[str, Any] | None:
     path = BASELINES_DIR / f"baseline_{config_name}.json"
     if not path.exists():
         return None
-    return cast(dict[str, Any], json.loads(...))
+    return cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from typing import Any
 
 from apps.api.agents.state import AgentState
 from apps.api.llm.gateway import get_gateway
@@ -54,7 +55,8 @@ def planner_node(state: AgentState) -> AgentState:
 def retrieve_node(state: AgentState) -> AgentState:
     """Retrieve chunks for current sub-question."""
     sub_question = state.get("current_sub_question") or state.get("question", "")
-    chunks = retrieve_hybrid(sub_question, top_k=10, filters=state.get("filters", {}))
+    filters: dict[str, Any] | None = state.get("filters", {})
+    chunks = retrieve_hybrid(sub_question, top_k=10, filters=filters)
     retrieved = [
         {
             "text": c.text,

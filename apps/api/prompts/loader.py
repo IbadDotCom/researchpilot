@@ -31,7 +31,7 @@ class PromptLoader:
         manifest_path = self.base_dir.parent / "manifest.json"
         if manifest_path.exists():
             try:
-                return json.loads(manifest_path.read_text(encoding="utf-8"))
+                return cast(dict[str, Any], json.loads(manifest_path.read_text(encoding="utf-8")))
             except (OSError, json.JSONDecodeError) as exc:
                 logger.warning("Could not read manifest: %s", exc)
         return {"version": self.version, "prompts": {}}

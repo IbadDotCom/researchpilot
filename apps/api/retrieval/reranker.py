@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
+from typing import cast
 
 import torch
 from sentence_transformers import CrossEncoder
@@ -33,7 +34,7 @@ class Reranker:
 
     @property
     def model(self) -> CrossEncoder:
-        return self._get_model()
+        return cast(CrossEncoder, self._get_model())
 
     @property
     def _get_model(self) -> CrossEncoder:
@@ -45,7 +46,7 @@ class Reranker:
         torch.set_num_threads(self.threads)
         model = CrossEncoder(self.model_name, device=self.device)
         _MODEL_CACHE[self.model_name] = model
-        return model
+        return cast(CrossEncoder, model)
 
     def rerank(
         self,
