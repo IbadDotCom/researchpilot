@@ -35,6 +35,7 @@ class Reranker:
     def model(self) -> CrossEncoder:
         return self._get_model()
 
+    @property
     def _get_model(self) -> CrossEncoder:
         cached = _MODEL_CACHE.get(self.model_name)
         if cached is not None:

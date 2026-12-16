@@ -6,7 +6,7 @@ import json
 import logging
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pdfplumber
 
@@ -274,7 +274,7 @@ class PaperParser:
         if not sidecar.exists():
             return {}
         try:
-            return json.loads(sidecar.read_text(encoding="utf-8"))
+            return cast(dict[str, Any], json.loads(sidecar.read_text(encoding="utf-8")))
         except (OSError, json.JSONDecodeError) as exc:
             logger.warning("Could not read metadata sidecar %s: %s", sidecar, exc)
             return {}

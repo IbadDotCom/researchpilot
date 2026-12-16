@@ -5,7 +5,7 @@ import json
 import logging
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 logger = logging.getLogger(__name__)
 
@@ -43,11 +43,11 @@ class PromptLoader:
         return sorted(p.stem for p in self.base_dir.glob("*.md"))
 
     def load(self, name: str) -> str:
-        """Load a prompt template by name."""
         path = self.base_dir / f"{name}.md"
         if not path.exists():
             raise FileNotFoundError(f"Prompt not found: {path}")
-        return path.read_text(encoding="utf-8").strip()
+        content = path.read_text(encoding="utf-8").strip()
+        return cast(str, content)
 
     def render(self, name: str, **variables: Any) -> str:
         """Load a prompt and replace {{variable}} placeholders."""

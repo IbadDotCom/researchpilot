@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from typing import cast
 
 from fastapi import APIRouter, HTTPException
 
@@ -73,7 +74,7 @@ async def compare_papers(
             model_role="synth",
             max_tokens=1500,
         )
-        return result
+        return cast(CompareTable, result)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 

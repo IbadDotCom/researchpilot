@@ -28,9 +28,9 @@ os.environ.setdefault("OLLAMA_API_BASE", settings.ollama_base_url)
 try:
     from litellm.exceptions import APIConnectionError, RateLimitError, Timeout
 except Exception:  # noqa: BLE001
-    RateLimitError = Exception
-    APIConnectionError = Exception
-    Timeout = Exception
+    RateLimitError = type("RateLimitError", (Exception,), {})
+    APIConnectionError = type("APIConnectionError", (Exception,), {})
+    Timeout = type("Timeout", (Exception,), {})
 
 
 class LLMGateway:

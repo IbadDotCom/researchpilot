@@ -7,7 +7,7 @@ import logging
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from apps.api.db.models import EvalRun
 from apps.api.db.session import async_session
@@ -158,5 +158,5 @@ def load_baseline(config_name: str) -> dict[str, Any] | None:
     path = BASELINES_DIR / f"baseline_{config_name}.json"
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    return cast(dict[str, Any], json.loads(...))
 

@@ -5,7 +5,7 @@ import requests
 
 from .chunker import TextChunker
 from .embedder import Embedder
-from .parser import PDFParser
+from .parser import PaperParser
 from .qdrant_store import QdrantStore
 
 
@@ -38,7 +38,7 @@ def ingest_paper(arxiv_id: str):
     
     # Step 2: Parse
     print("Parsing PDF...")
-    parser = PDFParser()
+    parser = PaperParser()
     parsed = parser.parse(pdf_path, arxiv_id)
     
     # Step 3: Chunk

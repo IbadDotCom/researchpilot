@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any
+from typing import Any, cast
 
 import torch
 from sentence_transformers import SentenceTransformer
@@ -93,7 +93,7 @@ class Embedder:
                 "Check EMBEDDING_MODEL and EMBEDDING_DIM in .env."
             )
 
-        return matrix.tolist()
+        return cast(list[list[float]], matrix.tolist())
 
     def embed_query(self, query: str) -> list[float]:
         """Embed a search query with the model's query prefix."""

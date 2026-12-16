@@ -150,8 +150,12 @@ class IngestionPipeline:
         skip_done: bool = True,
         force: bool = False,
     ) -> list[dict[str, Any]]:
-        ids = list(dict.fromkeys(self._normalize_id(item) for item in arxiv_ids))
-        ids = [item for item in ids if item is not None]
+        normalized = [
+            str(item)
+            for item in dict.fromkeys(self._normalize_id(item) for item in arxiv_ids)
+            if item is not None
+        ]
+        ids = normalized
 
         if skip_done:
             ids = self.manifest.pending_ids(ids)

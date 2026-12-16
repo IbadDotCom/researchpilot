@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Any, cast
 
 from apps.api.llm.gateway import get_gateway
 from apps.api.prompts.loader import get_prompt_loader
@@ -56,7 +56,7 @@ def verify_answer(
             model_role="judge",
             max_tokens=500,
         )
-        return result
+        return cast(VerificationResult, result)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Verification failed: %s", exc)
         return VerificationResult(supported=True, unsupported_claims=[])
