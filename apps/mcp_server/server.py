@@ -5,7 +5,7 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
-from apps.mcp_server.tools import search_corpus, fetch_arxiv, calculator
+from apps.mcp_server.tools import calculator, fetch_arxiv, search_corpus
 
 mcp = FastMCP("researchpilot")
 

@@ -7,10 +7,10 @@ import json
 import logging
 import re
 import time
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
-from datetime import timezone
+from datetime import UTC
 from pathlib import Path
-from typing import Sequence
 
 import arxiv
 import httpx
@@ -95,7 +95,7 @@ class ArxivClient:
     # ------------------------------------------------------------------
     # Context manager
     # ------------------------------------------------------------------
-    def __enter__(self) -> "ArxivClient":
+    def __enter__(self) -> ArxivClient:
         return self
 
     def __exit__(self, *args: object) -> None:
@@ -169,8 +169,8 @@ class ArxivClient:
             arxiv_id=arxiv_id,
             title=" ".join(result.title.split()),
             authors=[author.name for author in result.authors],
-            published=result.published.astimezone(timezone.utc).isoformat(),
-            updated=result.updated.astimezone(timezone.utc).isoformat(),
+            published=result.published.astimezone(UTC).isoformat(),
+            updated=result.updated.astimezone(UTC).isoformat(),
             primary_category=result.primary_category,
             categories=list(result.categories),
             abstract=" ".join(result.summary.split()),

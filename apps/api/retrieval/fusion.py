@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Any
 
 from apps.api.retrieval.types import RetrievedChunk
 

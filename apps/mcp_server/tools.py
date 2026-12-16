@@ -4,9 +4,9 @@ import logging
 import re
 from typing import Any
 
+from apps.api.retrieval.pipeline import retrieve_hybrid
 from pipelines.ingestion.arxiv_client import normalize_arxiv_id
 from pipelines.ingestion.pipeline import IngestionPipeline
-from apps.api.retrieval.pipeline import retrieve_hybrid
 
 logger = logging.getLogger(__name__)
 

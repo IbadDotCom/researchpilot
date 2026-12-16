@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import functools
 import logging
-import os
-from typing import Any, Callable, TypeVar
+from collections.abc import Callable
+from contextlib import suppress
+from typing import Any, TypeVar
 
 from apps.api.config import settings
 
@@ -69,10 +70,8 @@ def observe(name: str | None = None, capture_input: bool = True) -> Callable[[F]
                     input={k: v for k, v in kwargs.items() if capture_input},
                 ) as span:
                     result = func(*args, **kwargs)
-                    try:
+                    with suppress(Exception):
                         span.end(output=result)
-                    except Exception:  # noqa: BLE001
-                        pass
                     return result
             except Exception:  # noqa: BLE001
                 return func(*args, **kwargs)
@@ -85,16 +84,12 @@ def observe(name: str | None = None, capture_input: bool = True) -> Callable[[F]
 def flush() -> None:
     client = get_langfuse()
     if client is not None:
-        try:
+        with suppress(Exception):
             client.flush()
-        except Exception:  # noqa: BLE001
-            pass
 
 
 def shutdown() -> None:
     client = get_langfuse()
     if client is not None:
-        try:
+        with suppress(Exception):
             client.shutdown()
-        except Exception:  # noqa: BLE001
-            pass

@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data/papers:/app/data/papers:ro
+      - ./data/indexes:/app/data/indexes
+    restart: unless-stopped
+    mem_limit: 1g
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    

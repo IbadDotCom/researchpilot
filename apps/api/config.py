@@ -7,7 +7,6 @@ from typing import Literal
 from pydantic import SecretStr, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 # Repository root: .../research-pilot
 BASE_DIR = Path(__file__).resolve().parents[2]
 

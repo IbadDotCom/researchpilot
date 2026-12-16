@@ -63,7 +63,7 @@ class Embedder:
         texts = [chunk["text"] for chunk in chunks]
         embeddings = self.embed_texts(texts)
 
-        for chunk, embedding in zip(chunks, embeddings):
+        for chunk, embedding in zip(chunks, embeddings, strict=False):
             chunk["embedding"] = embedding
             metadata = chunk.setdefault("metadata", {})
             metadata["embedding_model"] = self.model_name

@@ -1,18 +1,18 @@
 from __future__ import annotations
 
-from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import END, START, StateGraph
 
-from apps.api.agents.state import AgentState
 from apps.api.agents.nodes import (
-    router_node,
+    fetch_new_node,
+    grade_evidence_node,
     planner_node,
     retrieve_node,
-    grade_evidence_node,
-    fetch_new_node,
+    router_node,
     synthesize_node,
     verify_node,
 )
+from apps.api.agents.state import AgentState
 
 
 def route_after_router(state: AgentState) -> str:

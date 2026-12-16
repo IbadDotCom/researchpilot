@@ -9,10 +9,10 @@ from qdrant_client.models import (
     Range,
 )
 
+from apps.api.observability.tracing import observe
 from apps.api.retrieval.embeddings import embed_query
 from apps.api.retrieval.types import RetrievedChunk
 from pipelines.ingestion.qdrant_store import QdrantStore
-from apps.api.observability.tracing import observe
 
 
 def _build_filter(filters: dict[str, Any] | None) -> Filter | None:

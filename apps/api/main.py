@@ -8,10 +8,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from apps.api.config import get_settings
 from apps.api.db.session import init_db
 from apps.api.routers.ask import router as ask_router
+from apps.api.routers.compare import router as compare_router
 from apps.api.routers.evals import router as evals_router
 from apps.api.routers.health import router as health_router
-from apps.api.routers.compare import router as compare_router
 from apps.api.routers.metrics import router as metrics_router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

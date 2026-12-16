@@ -10,17 +10,16 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from apps.api.cache.semantic import SemanticCache
-from apps.api.config import get_settings
 from apps.api.deps import get_gateway_dep
+from apps.api.guardrails.injection import filter_texts
 from apps.api.guardrails.input import check_input
 from apps.api.guardrails.output import check_output
 from apps.api.llm.gateway import LLMGateway
+from apps.api.observability.tracing import observe
 from apps.api.prompts.loader import get_prompt_loader
 from apps.api.retrieval.pipeline import retrieve_hybrid
 from apps.api.schemas import Answer, Citation, Claim
 from apps.api.verification.verifier import verify_answer
-from apps.api.guardrails.injection import filter_texts
-from apps.api.observability.tracing import observe
 
 router = APIRouter()
 
@@ -112,7 +111,6 @@ async def _stream_answer(
 @observe(name="ask_endpoint", capture_input=True)
 @router.post("/ask")
 async def ask(request: AskRequest) -> StreamingResponse:
-    settings = get_settings()
     gateway: LLMGateway = get_gateway_dep()
 
     async def event_stream():

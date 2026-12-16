@@ -295,7 +295,7 @@ class QdrantStore:
     def close(self) -> None:
         self.client.close()
 
-    def __enter__(self) -> "QdrantStore":
+    def __enter__(self) -> QdrantStore:
         return self
 
     def __exit__(self, *args: object) -> None:

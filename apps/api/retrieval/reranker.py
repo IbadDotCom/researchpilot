@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any
 
 import torch
 from sentence_transformers import CrossEncoder
@@ -13,7 +12,7 @@ from apps.api.retrieval.types import RetrievedChunk
 logger = logging.getLogger(__name__)
 
 _MODEL_CACHE: dict[str, CrossEncoder] = {}
-_RERANKER: "Reranker | None" = None
+_RERANKER: Reranker | None = None
 
 
 class Reranker:
@@ -66,7 +65,7 @@ class Reranker:
             show_progress_bar=False,
         )
 
-        for chunk, score in zip(chunks, scores):
+        for chunk, score in zip(chunks, scores, strict=False):
             chunk.score = float(score)
 
         ordered = sorted(chunks, key=lambda chunk: chunk.score, reverse=True)

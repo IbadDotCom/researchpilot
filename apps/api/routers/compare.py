@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
@@ -45,8 +44,8 @@ async def compare_papers(
             asyncio.to_thread(_fetch, paper_a_id),
             asyncio.to_thread(_fetch, paper_b_id),
         )
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Retrieval failed: {exc}")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Retrieval failed: {exc}") from exc
 
     if not chunks_a:
         raise HTTPException(status_code=404, detail=f"No chunks found for paper {paper_a_id}")
@@ -75,6 +74,6 @@ async def compare_papers(
             max_tokens=1500,
         )
         return result
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 

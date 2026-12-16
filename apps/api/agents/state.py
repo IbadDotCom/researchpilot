@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import Any, Literal
 
 from langgraph.graph import MessagesState
-from typing_extensions import TypedDict
 
 
 class AgentState(MessagesState, total=False):

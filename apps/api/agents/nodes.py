@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any
 
+from apps.api.agents.state import AgentState
 from apps.api.llm.gateway import get_gateway
 from apps.api.prompts.loader import get_prompt_loader
 from apps.api.retrieval.pipeline import retrieve_hybrid
-from apps.api.agents.state import AgentState
 
 logger = logging.getLogger(__name__)
 
@@ -55,9 +54,7 @@ def planner_node(state: AgentState) -> AgentState:
 def retrieve_node(state: AgentState) -> AgentState:
     """Retrieve chunks for current sub-question."""
     sub_question = state.get("current_sub_question") or state.get("question", "")
-    filters = state.get("filters", {})
-
-    chunks = retrieve_hybrid(sub_question, top_k=10)
+    chunks = retrieve_hybrid(sub_question, top_k=10, filters=state.get("filters", {}))
     retrieved = [
         {
             "text": c.text,
@@ -109,7 +106,8 @@ def grade_evidence_node(state: AgentState) -> AgentState:
     state["evidence_grade"] = "sufficient" if supported else "insufficient"
     state["fetch_new_needed"] = not supported
     state["step_count"] = state.get("step_count", 0) + 1
-    state["trace"] = state.get("trace", []) + [{"node": "grade_evidence", "grade": state["evidence_grade"]}]
+    trace_entry = {"node": "grade_evidence", "grade": state["evidence_grade"]}
+    state["trace"] = state.get("trace", []) + [trace_entry]
     return state
 
 
@@ -117,8 +115,9 @@ def fetch_new_node(state: AgentState) -> AgentState:
     """Fetch new papers from arXiv if evidence is missing."""
     question = state.get("question", "")
     try:
-        from pipelines.ingestion.arxiv_client import ArxivClient
         from pathlib import Path
+
+        from pipelines.ingestion.arxiv_client import ArxivClient
         client = ArxivClient(Path("data/papers"))
         client.fetch_metadata([question[:50]])
         client.close()
@@ -135,7 +134,6 @@ def synthesize_node(state: AgentState) -> AgentState:
     """Generate final answer from retrieved chunks."""
     question = state.get("question", "")
     chunks = state.get("retrieved_chunks", [])
-    mode = state.get("mode", "simple")
 
     context = "\n\n".join(
         f"[{c['paper_id']} | {c['section']} | p{c['page']}] {c['text']}"

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from contextlib import suppress
 from typing import Any
 
 import litellm
@@ -19,10 +20,8 @@ from apps.api.observability.tracing import observe
 
 logger = logging.getLogger(__name__)
 
-try:
+with suppress(Exception):
     litellm.drop_params = True
-except Exception:  # noqa: BLE001
-    pass
 
 os.environ.setdefault("OLLAMA_API_BASE", settings.ollama_base_url)
 

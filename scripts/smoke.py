@@ -1,5 +1,3 @@
-"""Smoke test: verify PDF parsing, embeddings, and Qdrant connectivity."""
-
 from __future__ import annotations
 
 import sys
@@ -10,7 +8,6 @@ import pdfplumber
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
-# Make `apps` importable when running `python scripts/smoke.py` from repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from apps.api.config import settings
@@ -85,7 +82,9 @@ def main() -> None:
                 vector=vector.tolist(),
                 payload={"text": sentence},
             )
-            for index, (sentence, vector) in enumerate(zip(sentences, vectors), start=1)
+            for index, (sentence, vector) in enumerate(
+                zip(sentences, vectors, strict=False), start=1
+            )
         ],
     )
 

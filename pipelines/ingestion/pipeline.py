@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 from apps.api.config import settings
-
 from pipelines.ingestion.arxiv_client import ArxivClient, normalize_arxiv_id
 from pipelines.ingestion.bm25_index import BM25Index
 from pipelines.ingestion.chunker import TextChunker
@@ -43,7 +42,7 @@ class IngestionPipeline:
         self.arxiv_client = arxiv_client or ArxivClient(self.papers_dir)
         self.pipeline_version = pipeline_version
 
-    def __enter__(self) -> "IngestionPipeline":
+    def __enter__(self) -> IngestionPipeline:
         return self
 
     def __exit__(self, *args: object) -> None:

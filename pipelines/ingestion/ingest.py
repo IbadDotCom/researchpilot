@@ -1,9 +1,11 @@
+from pathlib import Path
+
 import arxiv
 import requests
-from pathlib import Path
-from .parser import PDFParser
+
 from .chunker import TextChunker
 from .embedder import Embedder
+from .parser import PDFParser
 from .qdrant_store import QdrantStore
 
 

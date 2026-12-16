@@ -4,11 +4,11 @@ import asyncio
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
-
-from evals.run_eval import run_eval, save_all_metrics, save_baseline, load_baseline
-from apps.api.db.session import async_session
-from apps.api.db.models import EvalRun
 from sqlalchemy import select
+
+from apps.api.db.models import EvalRun
+from apps.api.db.session import async_session
+from evals.run_eval import load_baseline, run_eval, save_all_metrics, save_baseline
 
 router = APIRouter()
 
@@ -25,7 +25,7 @@ async def run_eval_endpoint(config_name: str = "dense") -> dict[str, Any]:
         save_baseline(config_name, metrics)
         return {"config": config_name, "metrics": metrics}
     except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @router.get("/evals/list")

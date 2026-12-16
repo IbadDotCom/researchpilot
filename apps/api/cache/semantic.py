@@ -13,7 +13,7 @@ from pipelines.ingestion.embedder import Embedder
 
 
 def _cosine_similarity(a: list[float], b: list[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b))
+    dot = sum(x * y for x, y in zip(a, b, strict=False))
     norm_a = math.sqrt(sum(x * x for x in a))
     norm_b = math.sqrt(sum(y * y for y in b))
     if norm_a == 0 or norm_b == 0:
@@ -103,9 +103,11 @@ class SemanticCache:
         with sqlite3.connect(self.db_path) as conn:
             conn.execute(
                 """
-                INSERT INTO query_cache (query, embedding, answer, citations, created_at, ttl_seconds)
+                INSERT INTO query_cache (
+                    query, embedding, answer, citations, created_at, ttl_seconds
+                )
                 VALUES (?, ?, ?, ?, ?, ?)
-                """,
+            """,
                 (
                     query,
                     json.dumps(embedding),

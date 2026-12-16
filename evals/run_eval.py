@@ -5,18 +5,15 @@ from __future__ import annotations
 import json
 import logging
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from apps.api.config import settings
-from apps.api.db.session import async_session
 from apps.api.db.models import EvalRun
-from pipelines.ingestion.qdrant_store import QdrantStore
-from pipelines.ingestion.bm25_index import BM25Index
-from pipelines.ingestion.chunker import TextChunker
-from pipelines.ingestion.embedder import Embedder
+from apps.api.db.session import async_session
 from apps.api.retrieval.pipeline import retrieve_dense, retrieve_hybrid
+from pipelines.ingestion.bm25_index import BM25Index
+from pipelines.ingestion.qdrant_store import QdrantStore
 
 logger = logging.getLogger(__name__)
 
@@ -148,7 +145,7 @@ def save_baseline(config_name: str, metrics: dict[str, float]) -> None:
             {
                 "config": config_name,
                 "metrics": metrics,
-                "created_at": datetime.now(timezone.utc).isoformat(),
+                "created_at": datetime.now(UTC).isoformat(),
             },
             indent=2,
         ),
